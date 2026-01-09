@@ -1,68 +1,165 @@
-# Hooks React Native – Thème clair/sombre avec useColorScheme
+# 📱 Hooks React Native – Thème clair / sombre avec useColorScheme
 
 ## Aperçu
-Ce lab met en place un écran d’accueil React Native qui s’adapte automatiquement au thème système (clair/sombre) grâce au hook useColorScheme. L’interface applique des couleurs cohérentes (fond, texte, accent) et se met à jour immédiatement lorsque le thème de l’appareil change. Aucun accès Internet n’est requis.
+
+Ce projet met en place un écran d’accueil **React Native** qui s’adapte automatiquement au thème système (**clair / sombre**) grâce au hook `useColorScheme`.
+
+L’interface applique dynamiquement :
+
+* 🎨 Une couleur de fond
+* 📝 Une couleur de texte
+* 🟠 Une couleur d’accent
+
+Le thème se met à jour instantanément lorsque le thème de l’appareil change. L’application fonctionne **hors connexion** et utilise uniquement des assets locaux.
 
 ---
 
-## Objectifs d’apprentissage
-Importer et instancier useColorScheme.
-Comprendre les valeurs possibles : light, dark, null.
-Construire un mini-système de thème (palette) sans dépendances externes.
-Appliquer des styles conditionnels de manière lisible.
-Tester et valider le comportement sur émulateurs Android/iOS.
+## 🎯 Objectifs d’apprentissage
+
+À la fin de ce lab, vous serez capable de :
+
+* ✅ Importer et utiliser le hook `useColorScheme`.
+* ✅ Comprendre les valeurs possibles : `light`, `dark`, `null`.
+* ✅ Construire un mini système de thème (**palette**) sans dépendances externes.
+* ✅ Appliquer des styles conditionnels proprement.
+* ✅ Tester le changement de thème sur Android et iOS.
 
 ---
 
-## Prérequis
-Node.js et npm (ou yarn).
-Un environnement React Native opérationnel (Expo recommandé).
-Un émulateur Android ou un simulateur iOS.
-Connaissances de base : composants ScrollView, View, Text, Image, StyleSheet.
+## 🧰 Prérequis
+
+* Node.js et npm (ou yarn)
+* Un environnement React Native fonctionnel (Expo recommandé)
+* Un émulateur Android ou un simulateur iOS
+* Connaissances de base :
+
+  * `ScrollView`
+  * `View`
+  * `Text`
+  * `Image`
+  * `StyleSheet`
 
 ---
 
-## Notions clés
-Hook : fonction permettant d’accéder aux fonctionnalités React dans un composant fonctionnel.
-useColorScheme : lecture et abonnement au thème système.
-Styles conditionnels : tableau de styles [styleFixe, styleVariable].
-Contraste : assurer la lisibilité (texte clair sur fond sombre, et inversement).
+## 🧠 Notions clés
+
+### 🔹 Hook
+
+Une fonction qui permet d’accéder aux fonctionnalités React dans un composant fonctionnel.
+
+### 🔹 useColorScheme
+
+Permet de détecter automatiquement le thème système de l’appareil.
+
+Valeurs possibles :
+
+* `light`
+* `dark`
+* `null` (non détecté)
+
+### 🔹 Styles conditionnels
+
+Utilisation d’un tableau de styles :
+
+```
+style={[styleFixe, styleVariable]}
+```
+
+### 🔹 Contraste
+
+Assurer une bonne lisibilité :
+
+* Texte foncé sur fond clair
+* Texte clair sur fond foncé
 
 ---
 
-## Architecture / Concepts
-Cible
-Un écran WelcomeScreen :
-Détecte le thème système.
-Adapte le fond, les couleurs de texte, et une couleur d’accent.
-Utilise un asset local (logo) pour fonctionner hors-ligne.
-Palette de couleurs imposée
-Accent : #EE9972
-Clair : fond #EDEFEE, texte #333333
-Sombre : fond #333333, texte #EDEFEE
-Noir et blanc si nécessaire (mais conserver la cohérence avec la palette).
+## 🏗️ Architecture du projet
+
+### 🎯 Objectif principal
+
+Créer un écran `WelcomeScreen` qui :
+
+* Détecte le thème système.
+* Applique automatiquement les bonnes couleurs.
+* Fonctionne hors ligne avec un logo local.
+
+### 📦 Palette de couleurs
+
+| Mode   | Fond    | Texte   | Accent  |
+| ------ | ------- | ------- | ------- |
+| Clair  | #EDEFEE | #333333 | #EE9972 |
+| Sombre | #333333 | #EDEFEE | #EE9972 |
 
 ---
 
-## Structure du projet
+## 🧩 Fonctionnement dans le code
 
-<img width="471" height="840" alt="image" src="https://github.com/user-attachments/assets/4ddf3de1-5e30-4efe-9c9b-59b333fa4ab0" />
+### 1️⃣ Détection du thème
+
+```ts
+const colorScheme = useColorScheme();
+const effectiveIsLight = colorScheme === 'light';
+```
 
 ---
 
-## Resultat
+### 2️⃣ Création de la palette
 
-<img width="1860" height="842" alt="image" src="https://github.com/user-attachments/assets/ca1136f0-f86f-4031-97d3-d7aaa21eb1db" />
+```ts
+const palette = effectiveIsLight
+  ? { background: '#EDEFEE', text: '#333333', accent: '#EE9972' }
+  : { background: '#333333', text: '#EDEFEE', accent: '#EE9972' };
+```
 
 ---
 
-## Auteur
+### 3️⃣ Application des styles dynamiques
 
-**Nom :** JARDI Siham
+```ts
+<ScrollView style={[styles.container, { backgroundColor: palette.background }]}>
 
-**Cours :**  React Native
+<Text style={[styles.headerText, { color: palette.text }]}>
 
-**Date :** Janvier 2026
+<View style={[styles.accentBar, { backgroundColor: palette.accent }]} />
+```
 
-**Encadré par :** Pr.Mohamed LACHGAR
+---
+
+### 4️⃣ Asset local
+
+Le logo est chargé depuis les assets locaux pour garantir un fonctionnement hors ligne :
+
+```ts
+const logo = require('@/assets/images/icon.png');
+```
+
+---
+
+## ▶️ Lancer le projet
+
+```bash
+npm install
+npx expo start
+```
+
+Ouvrez ensuite :
+
+* 📱 Un émulateur Android
+* 🍎 Un simulateur iOS
+
+Changez le thème système pour voir l’interface s’adapter automatiquement.
+
+---
+
+
+
+
+
+
+<img width="1366" height="728" alt="localhost_8081 - Google Chrome 09_01_2026 17_36_04" src="https://github.com/user-attachments/assets/44615e9b-3ee1-47c7-9a88-1779323f3994" />
+
+
+ 
+---
 
